@@ -1,0 +1,20 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lightcam
+          path: dist/
+      - name: Register the camera and read frames back
+        shell: pwsh
+        run: |
+          ./dist/install.ps1
+          & "$env:ProgramFiles\LightCam Studio\lightcam_host.exe" selftest
+          if ($LASTEXITCODE -ne 0) { exit 1 }
