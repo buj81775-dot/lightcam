@@ -19,6 +19,7 @@ if(WIN32)
   target_link_libraries(lightcam_vcam PRIVATE ${DS_LIBS})
 
   add_executable(lightcam_host host/main.cpp host/capture.cpp host/webcam.cpp)
+  target_compile_definitions(lightcam_host PRIVATE _SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
   target_link_libraries(lightcam_host PRIVATE ${DS_LIBS} d3d11 dxgi dwmapi runtimeobject mfplat mf mfreadwrite mfuuid)
 
   if(MSVC)
